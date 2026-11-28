@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energy house card — demo</title>
+<title>Cyber Energy Card — demo</title>
 <style>body{margin:0;padding:16px;box-sizing:border-box;background:#05070b;font-family:system-ui,sans-serif}.wrap{display:grid;gap:12px;margin:0 auto}</style></head>
 <body><div id="out" class="wrap"></div>
 <script type="module">
@@ -37,8 +37,8 @@ function fakeHistory() {
   }
   return { 'sensor.solar_power': pv, 'sensor.grid_import_power': imp, 'sensor.grid_export_power': exp, 'sensor.battery_charge_power': chg, 'sensor.battery_discharge_power': dis, 'sensor.battery_soc': soc };
 }
-await customElements.whenDefined('energy-house-card');
-const el = document.createElement('energy-house-card');
+await customElements.whenDefined('cyber-energy-card');
+const el = document.createElement('cyber-energy-card');
 document.getElementById('out').style.width = w + 'px';
 document.getElementById('out').append(el);
 el.setConfig({ ...base, ...SCENES[scene] });

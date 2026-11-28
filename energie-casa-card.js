@@ -2124,7 +2124,7 @@ const CYBER_SKIN = `
 
 
 /* ===== editor.js ===== */
-// src/editor.js — vizual editor (ha-form) pentru energie-casa-card / energy-house-card. Fără `import` (build.js îl lipește în fișierul final).
+// src/editor.js — vizual editor (ha-form) pentru energie-casa-card / cyber-energy-card. Fără `import` (build.js îl lipește în fișierul final).
 // Logica pură (detectarea senzorilor) e testată în Node; clasa DOM se definește doar în browser.
 
 /** Text în limba lui HA: română sau engleză. */
@@ -2275,7 +2275,7 @@ details{margin-top:6px}summary{cursor:pointer;font-size:12px;color:var(--seconda
       const L = (a, b) => this.L(a, b), c = this._cfg;
       const secLabel = { header: L('Header (house / solar / battery + clock)', 'Antet (casă / solar / baterie + ceas)'), tiles: L('Tiles', 'Plăcuțe'), graph: L('Graph (24 h / 7 days)', 'Grafic (24 h / 7 zile)'), flow: L('Flow diagram', 'Diagramă de flux'), consumers: L('Consumers', 'Consumatori'), battery: L('Battery panel', 'Panou baterie'), inverters: L('Inverters', 'Invertoare'), stats: L('Daily statistics', 'Statistici zilnice'), prices: L('Prices (editable)', 'Prețuri (editabile)'), compact: L('Compact flow', 'Flux compact'), compact_stats: L('Compact statistics', 'Statistici compacte') };
       const blocks = [
-        h('div', { class: 'blk' }, h('h3', {}, L('Energy house card', 'Card energie casă')),
+        h('div', { class: 'blk' }, h('h3', {}, L('Cyber Energy Card', 'Cyber Energy Card')),
           h('button', { class: 'auto', type: 'button', onclick: () => this._auto() }, L('Detect sensors automatically', 'Detectează automat senzorii')), h('div', { class: 'found', text: this._found })),
         this._fields(L('What to show', 'Ce se afișează'), L('Pick sections in the order you want; none selected = the whole card. A narrow column works best with “Compact flow” + “Compact statistics”.', 'Alege secțiunile în ordinea dorită; nimic ales = tot cardul. Pe o coloană îngustă merg cel mai bine „Flux compact” + „Statistici compacte”.'),
           [{ name: 'sections', selector: SEL(ECC_SECTIONS.map((s) => ({ value: s, label: secLabel[s] })), true) }], { sections: L('Sections', 'Secțiuni') }),
@@ -3100,7 +3100,7 @@ class EnergieCasaCard extends HTMLElement {
       const st = ex.entity && this._hass.states ? this._hass.states[ex.entity] : null;
       const unit = ex.unit || (st && st.attributes && st.attributes.unit_of_measurement) || '';
       const { value, missing } = st ? num(st) : { value: null, missing: true };
-      const text = missing ? '—' : fmtExtra(value, unit);
+      const text = missing ? '—' : esc(fmtExtra(value, unit));   // unitatea vine din atributele entității (sau config): nu e HTML sigur
       const icon = esc(ex.icon || '');
       const label = esc(ex.name || (ex.entity || '').split('.').pop());
       chips += '<span class="extra-chip" data-entity="' + esc(ex.entity || '') + '">' +
@@ -3754,15 +3754,15 @@ EnergieCasaCard.getStubConfig = function (hass) { return { sections: ['compact',
 
 if (typeof customElements !== 'undefined') {
   customElements.define('energie-casa-card', EnergieCasaCard);
-  // numele în engleză (același card): `custom:energy-house-card`
-  if (!customElements.get('energy-house-card')) {
+  // numele în engleză (același card): `custom:cyber-energy-card` (`energy-house-card` e deja al altui card din HACS)
+  if (!customElements.get('cyber-energy-card')) {
     const EnergyHouseCard = class extends EnergieCasaCard {};
     EnergyHouseCard.getConfigElement = EnergieCasaCard.getConfigElement; EnergyHouseCard.getStubConfig = EnergieCasaCard.getStubConfig;
-    customElements.define('energy-house-card', EnergyHouseCard);
+    customElements.define('cyber-energy-card', EnergyHouseCard);
   }
   if (typeof window !== 'undefined') {
     window.customCards = window.customCards || [];
-    window.customCards.push({ type: 'energy-house-card', name: 'Energy house card', description: 'Solar / grid / battery flow, daily statistics, battery runtime and prices for your house (cyber style).', preview: false });
+    window.customCards.push({ type: 'cyber-energy-card', name: 'Cyber Energy Card', description: 'Solar / grid / battery flow, daily statistics, battery runtime and prices for your house (cyber style).', preview: false });
   }
 }
 

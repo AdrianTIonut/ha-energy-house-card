@@ -1,4 +1,4 @@
-# Energy house card
+# Cyber Energy Card
 
 [Română](README.ro.md) · English
 
@@ -18,7 +18,7 @@ A [Home Assistant](https://www.home-assistant.io/) card for a house with **solar
 ### Marketplace / HACS (custom repository)
 
 1. **Settings → Marketplace** (HACS in older versions) → **Add from link** → `https://github.com/AdrianTIonut/ha-energy-house-card`, type **Dashboard**.
-2. Install **Energy house card**, then reload the browser (Ctrl+F5).
+2. Install **Cyber Energy Card**, then reload the browser (Ctrl+F5).
 
 ### Manual
 
@@ -31,12 +31,12 @@ Install the update from the Marketplace / HACS and reload the browser. In the mo
 
 ## Setup from the UI
 
-**Add card → Energy house card**: the editor opens with blocks for what to show, power sensors, consumers, battery, daily energy, prices and look. *Detect sensors automatically* fills the solar, grid, battery level and capacity sensors it finds (by unit and name). Check the signs in the preview: if your grid meter is **+ when exporting**, tick *Meter is + when exporting*.
+**Add card → Cyber Energy Card**: the editor opens with blocks for what to show, power sensors, consumers, battery, daily energy, prices and look. *Detect sensors automatically* fills the solar, grid, battery level and capacity sensors it finds (by unit and name). Check the signs in the preview: if your grid meter is **+ when exporting**, tick *Meter is + when exporting*.
 
 Or in YAML:
 
 ```yaml
-type: custom:energy-house-card
+type: custom:cyber-energy-card
 sections: [compact, compact_stats]      # a narrow column: compact flow + statistics
 pv_entity: sensor.solar_power
 grid_entity: sensor.grid_meter_power    # one signed meter (+ = import); or import_entity + export_entity
@@ -94,7 +94,7 @@ Colors: solar orange, export and charging green, import red, consumption magenta
 
 ## Troubleshooting
 
-- **“Custom element doesn't exist: energy-house-card”**: the resource is not loaded. Check Settings → Dashboards → ⋮ → Resources (type *JavaScript module*), then force-refresh (Ctrl+F5).
+- **“Custom element doesn't exist: cyber-energy-card”**: the resource is not loaded. Check Settings → Dashboards → ⋮ → Resources (type *JavaScript module*), then force-refresh (Ctrl+F5).
 - **Values show “—”, or the card shows names you do not have**: the entities are not set. Press *Detect sensors automatically* in the editor, or set them by hand (Developer tools → States has the exact ids).
 - **Import and export look swapped**: tick *Meter is + when exporting* (`grid_invert: true`), or use `import_entity` and `export_entity`.
 - **The runtime shows “—”**: it needs the battery level (`soc_entity`), the capacity and the house load.

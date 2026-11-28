@@ -1,4 +1,4 @@
-# Card energie casă (Energy house card)
+# Cyber Energy Card
 
 Română · [English](README.md)
 
@@ -24,12 +24,12 @@ Instalezi actualizarea din Marketplace / HACS și reîncarci browserul. În apli
 
 ## Configurare din interfață
 
-**Adaugă card → Energy house card**: editorul are blocuri pentru ce se afișează, senzori de putere, consumatori, baterie, energie zilnică, prețuri și aspect. *Detectează automat senzorii* completează senzorii de solar, rețea, nivel și capacitate bateriei, după unitate și nume. Verifică semnele în previzualizare: dacă contorul tău e **+ la export**, bifează *Contorul e + la export*.
+**Adaugă card → Cyber Energy Card**: editorul are blocuri pentru ce se afișează, senzori de putere, consumatori, baterie, energie zilnică, prețuri și aspect. *Detectează automat senzorii* completează senzorii de solar, rețea, nivel și capacitate bateriei, după unitate și nume. Verifică semnele în previzualizare: dacă contorul tău e **+ la export**, bifează *Contorul e + la export*.
 
 În YAML (același card):
 
 ```yaml
-type: custom:energy-house-card
+type: custom:cyber-energy-card
 sections: [compact, compact_stats]      # coloană îngustă: flux compact + statistici
 pv_entity: sensor.solar_power
 grid_entity: sensor.contor_retea        # un contor cu semn (+ = import); sau import_entity + export_entity
@@ -60,7 +60,7 @@ Lista completă de opțiuni (senzori de putere, baterie, energie zilnică, preț
 
 ## Depanare
 
-- **„Custom element doesn't exist: energy-house-card”**: resursa nu e încărcată. Verifică Setări → Dashboard-uri → ⋮ → Resurse (tip *Modul JavaScript*), apoi reîmprospătare forțată (Ctrl+F5).
+- **„Custom element doesn't exist: cyber-energy-card”**: resursa nu e încărcată. Verifică Setări → Dashboard-uri → ⋮ → Resurse (tip *Modul JavaScript*), apoi reîmprospătare forțată (Ctrl+F5).
 - **Valorile arată „—”, sau cardul arată nume pe care nu le ai**: entitățile nu sunt setate. Apasă *Detectează automat senzorii* în editor sau setează-le manual (Instrumente pentru dezvoltatori → Stări are id-urile exacte).
 - **Importul și exportul par inversate**: bifează *Contorul e + la export* (`grid_invert: true`) sau folosește `import_entity` și `export_entity`.
 - **Autonomia arată „—”**: are nevoie de nivelul bateriei (`soc_entity`), de capacitate și de consumul casei.

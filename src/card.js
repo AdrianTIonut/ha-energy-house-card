@@ -790,7 +790,7 @@ export class EnergieCasaCard extends HTMLElement {
       const st = ex.entity && this._hass.states ? this._hass.states[ex.entity] : null;
       const unit = ex.unit || (st && st.attributes && st.attributes.unit_of_measurement) || '';
       const { value, missing } = st ? num(st) : { value: null, missing: true };
-      const text = missing ? '—' : fmtExtra(value, unit);
+      const text = missing ? '—' : esc(fmtExtra(value, unit));   // unitatea vine din atributele entității (sau config): nu e HTML sigur
       const icon = esc(ex.icon || '');
       const label = esc(ex.name || (ex.entity || '').split('.').pop());
       chips += '<span class="extra-chip" data-entity="' + esc(ex.entity || '') + '">' +
@@ -1444,14 +1444,14 @@ EnergieCasaCard.getStubConfig = function (hass) { return { sections: ['compact',
 
 if (typeof customElements !== 'undefined') {
   customElements.define('energie-casa-card', EnergieCasaCard);
-  // numele în engleză (același card): `custom:energy-house-card`
-  if (!customElements.get('energy-house-card')) {
+  // numele în engleză (același card): `custom:cyber-energy-card` (`energy-house-card` e deja al altui card din HACS)
+  if (!customElements.get('cyber-energy-card')) {
     const EnergyHouseCard = class extends EnergieCasaCard {};
     EnergyHouseCard.getConfigElement = EnergieCasaCard.getConfigElement; EnergyHouseCard.getStubConfig = EnergieCasaCard.getStubConfig;
-    customElements.define('energy-house-card', EnergyHouseCard);
+    customElements.define('cyber-energy-card', EnergyHouseCard);
   }
   if (typeof window !== 'undefined') {
     window.customCards = window.customCards || [];
-    window.customCards.push({ type: 'energy-house-card', name: 'Energy house card', description: 'Solar / grid / battery flow, daily statistics, battery runtime and prices for your house (cyber style).', preview: false });
+    window.customCards.push({ type: 'cyber-energy-card', name: 'Cyber Energy Card', description: 'Solar / grid / battery flow, daily statistics, battery runtime and prices for your house (cyber style).', preview: false });
   }
 }

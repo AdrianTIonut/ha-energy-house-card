@@ -1,4 +1,4 @@
-// src/editor.js — vizual editor (ha-form) pentru energie-casa-card / energy-house-card. Fără `import` (build.js îl lipește în fișierul final).
+// src/editor.js — vizual editor (ha-form) pentru energie-casa-card / cyber-energy-card. Fără `import` (build.js îl lipește în fișierul final).
 // Logica pură (detectarea senzorilor) e testată în Node; clasa DOM se definește doar în browser.
 
 /** Text în limba lui HA: română sau engleză. */
@@ -149,7 +149,7 @@ details{margin-top:6px}summary{cursor:pointer;font-size:12px;color:var(--seconda
       const L = (a, b) => this.L(a, b), c = this._cfg;
       const secLabel = { header: L('Header (house / solar / battery + clock)', 'Antet (casă / solar / baterie + ceas)'), tiles: L('Tiles', 'Plăcuțe'), graph: L('Graph (24 h / 7 days)', 'Grafic (24 h / 7 zile)'), flow: L('Flow diagram', 'Diagramă de flux'), consumers: L('Consumers', 'Consumatori'), battery: L('Battery panel', 'Panou baterie'), inverters: L('Inverters', 'Invertoare'), stats: L('Daily statistics', 'Statistici zilnice'), prices: L('Prices (editable)', 'Prețuri (editabile)'), compact: L('Compact flow', 'Flux compact'), compact_stats: L('Compact statistics', 'Statistici compacte') };
       const blocks = [
-        h('div', { class: 'blk' }, h('h3', {}, L('Energy house card', 'Card energie casă')),
+        h('div', { class: 'blk' }, h('h3', {}, L('Cyber Energy Card', 'Cyber Energy Card')),
           h('button', { class: 'auto', type: 'button', onclick: () => this._auto() }, L('Detect sensors automatically', 'Detectează automat senzorii')), h('div', { class: 'found', text: this._found })),
         this._fields(L('What to show', 'Ce se afișează'), L('Pick sections in the order you want; none selected = the whole card. A narrow column works best with “Compact flow” + “Compact statistics”.', 'Alege secțiunile în ordinea dorită; nimic ales = tot cardul. Pe o coloană îngustă merg cel mai bine „Flux compact” + „Statistici compacte”.'),
           [{ name: 'sections', selector: SEL(ECC_SECTIONS.map((s) => ({ value: s, label: secLabel[s] })), true) }], { sections: L('Sections', 'Secțiuni') }),
